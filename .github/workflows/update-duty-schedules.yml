@@ -46,3 +46,7 @@ jobs:
       - name: Fail if every source failed
         if: steps.marrakech.outcome == 'failure' && steps.telecontact.outcome == 'failure' && steps.saydalia.outcome == 'failure'
         run: exit 1
+      - name: Ping IndexNow (Bing / DuckDuckGo / ChatGPT)
+        if: steps.marrakech.outcome == 'success' || steps.telecontact.outcome == 'success' || steps.saydalia.outcome == 'success'
+        continue-on-error: true
+        run: npm run seo:indexnow
