@@ -75,7 +75,7 @@ export default function DutyList({
   initialNeighborhood?: string;
 }) {
   const t = getDict(locale);
-  const [viewMode, setViewMode] = useState<"list" | "map">("map");
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
   const [filter, setFilter] = useState<Filter>("all");
   const [neighborhood, setNeighborhood] = useState<string | null>(
     initialNeighborhood ?? null,
@@ -279,32 +279,36 @@ export default function DutyList({
     );
   }
 
+  const listLabel =
+    locale === "ar"
+      ? "قائمة"
+      : locale === "en"
+      ? "List"
+      : locale === "es"
+      ? "Lista"
+      : "Liste";
+  const mapLabel =
+    locale === "ar"
+      ? "خريطة القمر الصناعي"
+      : locale === "en"
+      ? "Satellite Map"
+      : locale === "es"
+      ? "Mapa Satélite"
+      : "Carte Satellite";
+  const newLabel =
+    locale === "ar"
+      ? "جديد"
+      : locale === "en"
+      ? "New"
+      : locale === "es"
+      ? "Nuevo"
+      : "Nouveau";
+
   return (
     <div>
-      {/* View Switcher: [ 🗺️ Carte Satellite ] vs [ 📋 Liste ] */}
+      {/* View Switcher: [ 📋 Liste ] vs [ 🗺️ Carte Satellite ] */}
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="inline-flex rounded-2xl bg-surface p-1 border border-border shadow-soft">
-          <button
-            type="button"
-            onClick={() => setViewMode("map")}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition ${
-              viewMode === "map"
-                ? "bg-primary text-white shadow-xs"
-                : "text-muted hover:text-foreground hover:bg-surface-muted"
-            }`}
-          >
-            <span>🗺️</span>
-            <span>{locale === "ar" ? "خريطة الأقمار الصناعية" : "Carte Satellite"}</span>
-            <span
-              className={`rounded-full px-1.5 py-0.2 text-[10px] font-black uppercase ring-1 ${
-                viewMode === "map"
-                  ? "bg-white/20 text-white ring-white/30"
-                  : "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30"
-              }`}
-            >
-              {locale === "ar" ? "جديد" : "Nouveau"}
-            </span>
-          </button>
           <button
             type="button"
             onClick={() => setViewMode("list")}
@@ -315,13 +319,34 @@ export default function DutyList({
             }`}
           >
             <span>📋</span>
-            <span>{locale === "ar" ? "قائمة" : "Liste"}</span>
+            <span>{listLabel}</span>
             <span
               className={`text-xs px-1.5 py-0.2 rounded-full ${
                 viewMode === "list" ? "bg-white/20 text-white" : "bg-surface-muted text-muted"
               }`}
             >
               {visible.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("map")}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition ${
+              viewMode === "map"
+                ? "bg-primary text-white shadow-xs"
+                : "text-muted hover:text-foreground hover:bg-surface-muted"
+            }`}
+          >
+            <span>🗺️</span>
+            <span>{mapLabel}</span>
+            <span
+              className={`rounded-full px-1.5 py-0.2 text-[10px] font-black uppercase ring-1 ${
+                viewMode === "map"
+                  ? "bg-white/20 text-white ring-white/30"
+                  : "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30"
+              }`}
+            >
+              {newLabel}
             </span>
           </button>
         </div>
