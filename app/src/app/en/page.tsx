@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Pharmacy Near Me Open Now in Morocco — 24/7 Duty Pharmacies | H24 Pharmacie",
+  title: "Pharmacy Near Me Open Now in Morocco — 24/7 Duty Pharmacies",
   description:
     "Find a nearby pharmacy open now in Morocco (open 24/7, night and day): verified duty schedules, direct phone numbers, and 1-tap GPS directions on Google Maps & Waze.",
   alternates: {

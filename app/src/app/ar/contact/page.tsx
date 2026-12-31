@@ -3,7 +3,7 @@ import ContactContent from "@/components/ContactContent";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "اتصل بنا — H24 Pharmacie صيدليات الحراسة بالمغرب",
+  title: "اتصل بنا — صيدليات الحراسة بالمغرب",
   description:
     "تواصل مع فريق H24 Pharmacie عبر البريد الإلكتروني contact@h24pharmacie.com. تصحيح المعلومات، تحديث جداول الحراسة، والاستفسارات العامة.",
   alternates: {

@@ -1,0 +1,22 @@
+{
+  "name": "h24-explainer-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "remotion render src/index.ts H24Explainer out/h24pharmacie-explainer-20s.mp4 --muted"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.436",
+    "@remotion/cli": "4.0.436",
+    "@remotion/google-fonts": "4.0.436",
+    "@remotion/renderer": "4.0.436",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.436"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Farmacia Abierta Cerca de Mí en Marruecos — Guardia 24h y Noche | H24 Pharmacie",
+  title: "Farmacia Abierta Cerca de Mí en Marruecos — Guardia 24h y Noche",
   description:
     "Encuentra rápidamente una farmacia abierta cerca de ti en Marruecos (guardia 24 horas, noche y día): teléfonos directos, direcciones exactas y rutas GPS Google Maps y Waze.",
   alternates: {

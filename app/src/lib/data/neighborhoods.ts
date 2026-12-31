@@ -24,6 +24,19 @@ export function getZoneName(zone: Zone, locale: Locale): string {
   }
 }
 
+/**
+ * Formats an Arabic neighborhood name with the "حي " prefix only when it does
+ * not already start with "حي" or "الحي" (e.g. "الحي الحسني" stays "الحي الحسني",
+ * "المعاريف" becomes "حي المعاريف").
+ */
+export function formatArabicZoneLabel(zoneName: string): string {
+  const trimmed = zoneName.trim();
+  if (/^(الحي|حي)(\s|$)/.test(trimmed)) {
+    return trimmed;
+  }
+  return `حي ${trimmed}`;
+}
+
 export const CANONICAL_ZONES: Record<string, Zone[]> = {
   casablanca: [
     {

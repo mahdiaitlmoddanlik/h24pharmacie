@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/types";
+import { formatArabicZoneLabel } from "@/lib/data/neighborhoods";
 
 export interface FaqItem {
   question: string;
@@ -220,7 +221,7 @@ export function getZoneFaqs(
     case "ar":
       return [
         {
-          question: `كيف أعثر على صيدلية حراسة في حي ${zoneName} بـ ${cityName}؟`,
+          question: `كيف أعثر على صيدلية حراسة في ${formatArabicZoneLabel(zoneName)} بـ ${cityName}؟`,
           answer: `القائمة أعلاه مخصصة لصيدليات الحراسة العاملة في ${zoneName} (${cityName}). إذا لم تكن هناك صيدلية مخصصة لهذا الحي في مناوبة اليوم، ستجد صيدليات الحراسة في الأحياء المجاورة الأقرب إليك.`,
         },
         {

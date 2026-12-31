@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "صيدلية الحراسة مفتوحة الآن في المغرب (24/24 ليلاً ونهاراً) — H24 Pharmacie",
+  title: "صيدلية الحراسة مفتوحة الآن في المغرب (24/24 ليلاً ونهاراً)",
   description:
     "اعثر بسرعة على صيدلية حراسة مفتوحة الآن بالقرب منك في المغرب (24 ساعة، ليلاً ونهاراً): العناوين الدقيقة، أرقام الهواتف، والاتجاهات المباشرة عبر خرائط Google وWaze.",
   alternates: {

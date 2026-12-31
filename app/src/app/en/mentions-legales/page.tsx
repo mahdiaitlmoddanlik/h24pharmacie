@@ -3,7 +3,7 @@ import MentionsLegalesContent from "@/components/MentionsLegalesContent";
 import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Legal Notice & Privacy Policy — H24 Pharmacie",
+  title: "Legal Notice & Privacy Policy",
   description:
     "Legal notices, terms of use, medical disclaimer, and privacy policy for the H24 Pharmacie platform in Morocco.",
   alternates: {

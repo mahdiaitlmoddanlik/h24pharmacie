@@ -1,4 +1,5 @@
 import type { DutyPeriod, Locale, VerificationStatus } from "@/lib/types";
+import { formatArabicZoneLabel } from "@/lib/data/neighborhoods";
 
 export const locales: Locale[] = ["fr", "ar", "en", "es"];
 export const defaultLocale: Locale = "fr";
@@ -335,7 +336,7 @@ const ar: Dict = {
   zoneTitle: (zone, city) => `صيدلية الحراسة ${zone} (${city}) اليوم`,
   otherNeighborhoods: (city) => `أحياء أخرى في ${city}`,
   noZoneDuties: (zone, city) =>
-    `لا توجد صيدلية محددة في جدول الحراسة بحي ${zone} لهذه الفترة. إليكم صيدليات الحراسة المفتوحة الأقرب في ${city}:`,
+    `لا توجد صيدلية محددة في جدول الحراسة في ${formatArabicZoneLabel(zone)} لهذه الفترة. إليكم صيدليات الحراسة المفتوحة الأقرب في ${city}:`,
   backHome: "العودة إلى الرئيسية",
   footer: {
     about: "حول",

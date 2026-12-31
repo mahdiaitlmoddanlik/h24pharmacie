@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { City, DutyPharmacy, Locale, Pharmacy } from "@/lib/types";
 import { cityHref, pharmacyHref, zoneHref } from "@/lib/i18n";
-import { type Zone, getZoneName } from "@/lib/data/neighborhoods";
+import { type Zone, formatArabicZoneLabel, getZoneName } from "@/lib/data/neighborhoods";
 
 export const SITE_NAME = "H24 Pharmacie";
 export const PRODUCTION_DOMAIN = "https://www.h24pharmacie.com";
@@ -24,24 +24,25 @@ export function absoluteUrl(path: string): string {
 export function cityMetadata(city: City, locale: Locale): Metadata {
   const name = locale === "ar" ? city.nameAr : city.nameFr;
   
-  let title = `Pharmacie de Garde ${name} Ouverte Aujourd'hui (24h/24 & Nuit) — ${SITE_NAME}`;
+  let title = `Pharmacie de Garde ${name} Ouverte Aujourd'hui (24h/24 & Nuit)`;
   let description = `Pharmacie de garde à ${name} aujourd'hui ouverte maintenant (24h/24, nuit & jour). Adresses vérifiées, téléphones directs et itinéraire GPS Google Maps / Waze.`;
   let ogLocale = "fr_MA";
 
   if (locale === "ar") {
-    title = `صيدلية الحراسة ${name} مفتوحة اليوم (24 ساعة وليلاً) — ${SITE_NAME}`;
+    title = `صيدلية الحراسة ${name} مفتوحة اليوم (24 ساعة وليلاً)`;
     description = `صيدليات الحراسة في ${name} اليوم المفتوحة الآن (24 ساعة، ليلاً ونهاراً): أرقام هواتف مباشرة، عناوين دقيقة ومسار GPS عبر Google Maps وWaze.`;
     ogLocale = "ar_MA";
   } else if (locale === "en") {
-    title = `Pharmacy Near Me in ${name} — 24/7 Duty Pharmacy Open Now | ${SITE_NAME}`;
+    title = `Pharmacy Near Me in ${name} — 24/7 Duty Pharmacy Open Now`;
     description = `Looking for a pharmacy near you in ${name}? Verified duty pharmacies open right now (24/7, night & day). Direct phone numbers & 1-tap GPS directions.`;
     ogLocale = "en_US";
   } else if (locale === "es") {
-    title = `Farmacia Abierta Cerca de Mí en ${name} — Guardia 24h y Noche | ${SITE_NAME}`;
+    title = `Farmacia Abierta Cerca de Mí en ${name} — Guardia 24h y Noche`;
     description = `¿Buscas una farmacia abierta cerca de ti en ${name}? Lista de guardia verificada hoy (24h y noche): teléfonos directos y rutas GPS Google Maps y Waze.`;
     ogLocale = "es_ES";
   }
 
+  const socialTitle = `${title} · ${SITE_NAME}`;
   const path = cityHref(locale, city.slug);
 
   return {
@@ -57,7 +58,7 @@ export function cityMetadata(city: City, locale: Locale): Metadata {
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: absoluteUrl(path),
       siteName: SITE_NAME,
@@ -74,7 +75,7 @@ export function cityMetadata(city: City, locale: Locale): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [absoluteUrl("/og-image.png")],
     },
@@ -84,25 +85,27 @@ export function cityMetadata(city: City, locale: Locale): Metadata {
 export function zoneMetadata(city: City, zone: Zone, locale: Locale): Metadata {
   const cityName = locale === "ar" ? city.nameAr : city.nameFr;
   const zoneName = getZoneName(zone, locale);
+  const arZoneLabel = formatArabicZoneLabel(zoneName);
 
-  let title = `Pharmacie de Garde ${zoneName} (${cityName}) Ouverte Aujourd'hui (24h/24) — ${SITE_NAME}`;
+  let title = `Pharmacie de Garde ${zoneName} (${cityName}) Ouverte Aujourd'hui (24h/24)`;
   let description = `Pharmacie de garde à ${zoneName} (${cityName}) ouverte aujourd'hui (nuit & 24h/24) : téléphones directs, adresses précises et itinéraires GPS Google Maps et Waze.`;
   let ogLocale = "fr_MA";
 
   if (locale === "ar") {
-    title = `صيدلية الحراسة حي ${zoneName} (${cityName}) مفتوحة اليوم — ${SITE_NAME}`;
-    description = `اعثر على صيدلية الحراسة في حي ${zoneName} بمدينة ${cityName} اليوم (ليلاً و24 ساعة): أرقام الهواتف المباشرة، العناوين المحددة ومسارات GPS عبر Google Maps وWaze.`;
+    title = `صيدلية الحراسة ${arZoneLabel} (${cityName}) مفتوحة اليوم`;
+    description = `اعثر على صيدلية الحراسة في ${arZoneLabel} بمدينة ${cityName} اليوم (ليلاً و24 ساعة): أرقام الهواتف المباشرة، العناوين المحددة ومسارات GPS عبر Google Maps وWaze.`;
     ogLocale = "ar_MA";
   } else if (locale === "en") {
-    title = `Duty Pharmacy in ${zoneName}, ${cityName} — Open Now (24/7) | ${SITE_NAME}`;
+    title = `Duty Pharmacy in ${zoneName}, ${cityName} — Open Now (24/7)`;
     description = `Find a duty pharmacy open now in ${zoneName}, ${cityName} (night & 24/7): verified addresses, direct phone numbers, and GPS navigation with Google Maps & Waze.`;
     ogLocale = "en_US";
   } else if (locale === "es") {
-    title = `Farmacia de Guardia en ${zoneName}, ${cityName} Abierta Hoy (24h) | ${SITE_NAME}`;
+    title = `Farmacia de Guardia en ${zoneName}, ${cityName} Abierta Hoy (24h)`;
     description = `Farmacia de guardia en ${zoneName} (${cityName}) abierta hoy (noche y 24h/24): teléfonos directos, direcciones exactas y rutas GPS con Google Maps y Waze.`;
     ogLocale = "es_ES";
   }
 
+  const socialTitle = `${title} · ${SITE_NAME}`;
   const path = zoneHref(locale, city.slug, zone.slug);
 
   return {
@@ -118,7 +121,7 @@ export function zoneMetadata(city: City, zone: Zone, locale: Locale): Metadata {
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url: absoluteUrl(path),
       siteName: SITE_NAME,
@@ -135,7 +138,7 @@ export function zoneMetadata(city: City, zone: Zone, locale: Locale): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [absoluteUrl("/og-image.png")],
     },
@@ -150,10 +153,11 @@ export function zoneJsonLd(
 ): Record<string, unknown> {
   const cityName = locale === "ar" ? city.nameAr : city.nameFr;
   const zoneName = getZoneName(zone, locale);
+  const arZoneLabel = formatArabicZoneLabel(zoneName);
 
   const itemName =
     locale === "ar"
-      ? `صيدليات الحراسة في حي ${zoneName} بـ ${cityName} اليوم`
+      ? `صيدليات الحراسة في ${arZoneLabel} بـ ${cityName} اليوم`
       : locale === "en"
       ? `Duty Pharmacies in ${zoneName}, ${cityName} Today`
       : locale === "es"
@@ -162,7 +166,7 @@ export function zoneJsonLd(
 
   const itemDesc =
     locale === "ar"
-      ? `قائمة صيدليات الحراسة المفتوحة اليوم في حي ${zoneName} (${cityName}) مع أرقام الهواتف المباشرة والعناوين والخرائط.`
+      ? `قائمة صيدليات الحراسة المفتوحة اليوم في ${arZoneLabel} (${cityName}) مع أرقام الهواتف المباشرة والعناوين والخرائط.`
       : locale === "en"
       ? `Verified list of open duty pharmacies serving ${zoneName} in ${cityName} today with contact details and GPS navigation.`
       : locale === "es"

@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Pharmacie de Garde Ouverte Aujourd'hui au Maroc (24h/24 & Nuit) — H24 Pharmacie",
+  title: "Pharmacie de Garde Ouverte Aujourd'hui au Maroc (24h/24 & Nuit)",
   description:
     "Trouvez la pharmacie de garde ouverte maintenant près de vous au Maroc (nuit, jour, 24h/24) : adresses précises, numéros de téléphone directs et itinéraires GPS Google Maps et Waze.",
   alternates: {
